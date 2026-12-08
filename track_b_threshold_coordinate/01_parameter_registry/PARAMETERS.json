@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0",
+  "parameters": {
+    "project.track": {
+      "type": "enum",
+      "value": "EXPLORATORY",
+      "choices": ["EXPLORATORY"],
+      "unit": null,
+      "scope": "all",
+      "classification": "scientific",
+      "rationale": "User requested an independent exploratory project."
+    },
+    "project.seed": {
+      "type": "int",
+      "value": 20260807,
+      "range": [1, 2147483647],
+      "unit": null,
+      "scope": "all",
+      "classification": "operational",
+      "rationale": "Deterministic project seed fixed before implementation."
+    },
+    "compute.device": {
+      "type": "enum",
+      "value": "cuda",
+      "choices": ["cuda"],
+      "unit": null,
+      "scope": "E1,E4",
+      "classification": "operational",
+      "rationale": "User-provided RTX 4090 environment and requested GPU execution."
+    },
+    "compute.dtype": {
+      "type": "enum",
+      "value": "float64",
+      "choices": ["float64"],
+      "unit": null,
+      "scope": "E1,E4",
+      "classification": "operational",
+      "rationale": "Numerical agreement target requires double precision."
+    },
+    "decision.alpha": {
+      "type": "float",
+      "value": 0.1,
+      "range": [0.001, 0.5],
+      "unit": "probability",
+      "scope": "E1-E5",
+      "classification": "scientific",
+      "rationale": "Matches the controlled reliability tolerance in the source manuscript."
+    },
+    "decision.delta": {
+      "type": "float",
+      "value": 0.05,
+      "range": [0.001, 0.2],
+      "unit": "probability",
+      "scope": "E1-E5",
+      "classification": "scientific",
+      "rationale": "One-sided validation confidence error."
+    },
+    "decision.cost_continue": {
+      "type": "float",
+      "value": 0.0,
+      "range": [0.0, 100.0],
+      "unit": "loss unit",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Reference action cost."
+    },
+    "decision.cost_derate": {
+      "type": "float",
+      "value": 1.0,
+      "range": [0.0, 100.0],
+      "unit": "loss unit",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Operational cost of load reduction."
+    },
+    "decision.cost_stop": {
+      "type": "float",
+      "value": 3.0,
+      "range": [0.0, 100.0],
+      "unit": "loss unit",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Fail-safe shutdown cost."
+    },
+    "decision.cost_refuse": {
+      "type": "float",
+      "value": 4.0,
+      "range": [0.0, 100.0],
+      "unit": "loss unit",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Automation handoff cost, distinct from fallback STOP."
+    },
+    "decision.failure_cost": {
+      "type": "float",
+      "value": 20.0,
+      "range": [1.0, 1000.0],
+      "unit": "loss unit",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Makes unsafe continuation materially worse than stopping."
+    },
+    "simulation.prefix_length": {
+      "type": "int",
+      "value": 20,
+      "range": [2, 1000],
+      "unit": "step",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Issue-time history length."
+    },
+    "simulation.horizon": {
+      "type": "int",
+      "value": 20,
+      "range": [1, 1000],
+      "unit": "step",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Mission horizon after issue time."
+    },
+    "simulation.n_units": {
+      "type": "int",
+      "value": 20000,
+      "range": [100, 1000000],
+      "unit": "physical unit",
+      "scope": "E1,E4",
+      "classification": "operational",
+      "rationale": "Monte Carlo precision target feasible on RTX 4090."
+    },
+    "simulation.replicates": {
+      "type": "int",
+      "value": 12,
+      "range": [2, 1000],
+      "unit": "seed replicate",
+      "scope": "E1,E4",
+      "classification": "operational",
+      "rationale": "Multi-seed sensitivity without treating seeds as assets."
+    },
+    "simulation.initial_state": {
+      "type": "float",
+      "value": 0.38,
+      "range": [0.0, 1.0],
+      "unit": "normalized degradation",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "State at the issue time after the fixed prefix."
+    },
+    "simulation.threshold": {
+      "type": "float",
+      "value": 1.0,
+      "range": [0.1, 10.0],
+      "unit": "normalized degradation",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Base-coordinate mission failure threshold."
+    },
+    "simulation.slow_drift": {
+      "type": "float",
+      "value": 0.02,
+      "range": [0.0, 1.0],
+      "unit": "normalized degradation/step",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Prefix and low-risk future drift."
+    },
+    "simulation.fast_drift": {
+      "type": "float",
+      "value": 0.035,
+      "range": [0.0, 1.0],
+      "unit": "normalized degradation/step",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Observation-compatible post-prefix alias."
+    },
+    "simulation.extreme_drift": {
+      "type": "float",
+      "value": 0.06,
+      "range": [0.0, 1.0],
+      "unit": "normalized degradation/step",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Boundary scenario that keeps STOP reachable after derating."
+    },
+    "simulation.calibration_fraction": {
+      "type": "float",
+      "value": 0.5,
+      "range": [0.1, 0.9],
+      "unit": "fraction of physical units",
+      "scope": "E1,E4,E5",
+      "classification": "scientific",
+      "rationale": "Physically disjoint synthetic calibration/evaluation roles."
+    },
+    "simulation.derate_multiplier": {
+      "type": "float",
+      "value": 0.55,
+      "range": [0.0, 1.0],
+      "unit": "ratio",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Controlled load reduction effect, synthetic only."
+    },
+    "simulation.shock_probability": {
+      "type": "float",
+      "value": 0.01,
+      "range": [0.0, 1.0],
+      "unit": "probability/step",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Nonfatal shock process."
+    },
+    "simulation.shock_size": {
+      "type": "float",
+      "value": 0.2,
+      "range": [0.0, 10.0],
+      "unit": "normalized degradation",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Nonfatal shock increment."
+    },
+    "simulation.bridge_curvatures": {
+      "type": "float_list",
+      "value": [0.0, 0.25, 0.75],
+      "range": [0.0, 5.0],
+      "unit": "inverse normalized degradation",
+      "scope": "E1,E5",
+      "classification": "scientific",
+      "rationale": "Finite compatible gauge family including affine and quadratic bridges."
+    },
+    "simulation.anchor_allowed_counts": {
+      "type": "int_list",
+      "value": [0, 1, 2],
+      "range": [0, 10],
+      "unit": "physical anchor",
+      "scope": "E5",
+      "classification": "scientific",
+      "rationale": "Resource frontier for bridge restriction."
+    },
+    "simulation.protocol_edge_counts": {
+      "type": "int_list",
+      "value": [0, 1],
+      "range": [0, 10],
+      "unit": "reference edge",
+      "scope": "E5",
+      "classification": "scientific",
+      "rationale": "Zero leaves the future branch aliased; one reveals it."
+    },
+    "simulation.asset_counts": {
+      "type": "int_list",
+      "value": [20, 40, 80, 120, 200, 400, 800, 1200],
+      "range": [1, 1000000],
+      "unit": "physical unit",
+      "scope": "E5",
+      "classification": "scientific",
+      "rationale": "Validation resource frontier."
+    },
+    "competing.soft_survival": {
+      "type": "float",
+      "value": 0.86,
+      "range": [0.0, 1.0],
+      "unit": "probability",
+      "scope": "E4",
+      "classification": "scientific",
+      "rationale": "Controlled soft-failure marginal survival."
+    },
+    "competing.hard_survival": {
+      "type": "float",
+      "value": 0.91,
+      "range": [0.0, 1.0],
+      "unit": "probability",
+      "scope": "E4",
+      "classification": "scientific",
+      "rationale": "Controlled hard-failure marginal survival."
+    },
+    "competing.margin_half_width": {
+      "type": "float",
+      "value": 0.02,
+      "range": [0.0, 0.5],
+      "unit": "probability",
+      "scope": "E4",
+      "classification": "scientific",
+      "rationale": "Declared marginal identification interval width."
+    },
+    "numerics.recompute_tolerance": {
+      "type": "float",
+      "value": 1e-10,
+      "range": [1e-14, 1e-4],
+      "unit": "absolute error",
+      "scope": "all",
+      "classification": "operational",
+      "rationale": "Agreement tolerance for analytic and independent recomputation."
+    },
+    "real.capacity_threshold_ratio": {
+      "type": "float",
+      "value": 0.8,
+      "range": [0.5, 1.0],
+      "unit": "initial discharge-capacity ratio",
+      "scope": "E2,E3",
+      "classification": "scientific",
+      "rationale": "Exploratory observed operational event; not latent physical failure."
+    },
+    "real.snl_role_rule": {
+      "type": "enum",
+      "value": "AB_FIT_CD_EVALUATION",
+      "choices": ["AB_FIT_CD_EVALUATION"],
+      "unit": null,
+      "scope": "E2,E3",
+      "classification": "scientific",
+      "rationale": "Outcome-independent replicate-letter split fixed before event calculation."
+    },
+    "real.min_fit_units_per_condition": {
+      "type": "int",
+      "value": 2,
+      "range": [1, 20],
+      "unit": "physical cell",
+      "scope": "E2,E3",
+      "classification": "scientific",
+      "rationale": "Minimum independent FIT cells required for a condition-specific drift."
+    },
+    "real.min_evaluation_units_per_condition": {
+      "type": "int",
+      "value": 2,
+      "range": [1, 20],
+      "unit": "physical cell",
+      "scope": "E2,E3",
+      "classification": "scientific",
+      "rationale": "Minimum independent EVALUATION cells required for a condition comparison."
+    },
+    "real.capacity_baseline_records": {
+      "type": "int",
+      "value": 10,
+      "range": [3, 100],
+      "unit": "eligible cycle record",
+      "scope": "E2,E3",
+      "classification": "scientific",
+      "rationale": "Robust initial-capacity normalization before threshold evaluation."
+    },
+    "real.capacity_relative_min": {
+      "type": "float",
+      "value": 0.2,
+      "range": [0.0, 1.0],
+      "unit": "baseline-capacity ratio",
+      "scope": "E2,E3",
+      "classification": "scientific",
+      "rationale": "Excludes zero/near-zero acquisition artifacts while retaining degradation."
+    },
+    "real.capacity_relative_max": {
+      "type": "float",
+      "value": 1.35,
+      "range": [1.0, 10.0],
+      "unit": "baseline-capacity ratio",
+      "scope": "E2,E3",
+      "classification": "scientific",
+      "rationale": "Excludes diagnostic rows that combine multiple discharge segments."
+    },
+    "real.threshold_rolling_window": {
+      "type": "int",
+      "value": 5,
+      "range": [1, 101],
+      "unit": "eligible cycle record",
+      "scope": "E2,E3",
+      "classification": "scientific",
+      "rationale": "Controls isolated capacity recovery and acquisition spikes."
+    },
+    "real.threshold_persistence": {
+      "type": "int",
+      "value": 3,
+      "range": [1, 20],
+      "unit": "eligible cycle record",
+      "scope": "E2,E3",
+      "classification": "scientific",
+      "rationale": "Defines sustained observed threshold crossing."
+    },
+    "real.km_confidence": {
+      "type": "float",
+      "value": 0.95,
+      "range": [0.5, 0.999],
+      "unit": "probability",
+      "scope": "E2",
+      "classification": "scientific",
+      "rationale": "Finite-asset Greenwood log-log reliability envelope."
+    },
+    "wiener.clock_exponent_bounds": {
+      "type": "float_list",
+      "value": [0.25, 3.0],
+      "range": [0.05, 10.0],
+      "unit": null,
+      "scope": "E3",
+      "classification": "scientific",
+      "rationale": "Registered nonlinear degradation-clock search range."
+    },
+    "wiener.positive_parameter_floor": {
+      "type": "float",
+      "value": 1e-6,
+      "range": [1e-12, 0.01],
+      "unit": "model scale",
+      "scope": "E3",
+      "classification": "operational",
+      "rationale": "Prevents singular covariance and zero drift."
+    },
+    "wiener.positive_parameter_ceiling": {
+      "type": "float",
+      "value": 10.0,
+      "range": [0.1, 1000.0],
+      "unit": "model scale",
+      "scope": "E3",
+      "classification": "operational",
+      "rationale": "Finite log-scale search box and numerical overflow guard."
+    },
+    "wiener.max_points_per_unit": {
+      "type": "int",
+      "value": 80,
+      "range": [10, 500],
+      "unit": "trajectory record",
+      "scope": "E3",
+      "classification": "operational",
+      "rationale": "Deterministic path reduction bounds cubic covariance cost while preserving cell weights."
+    },
+    "wiener.time_scale_cycles": {
+      "type": "float",
+      "value": 1000.0,
+      "range": [1.0, 100000.0],
+      "unit": "cycle",
+      "scope": "E3",
+      "classification": "scientific",
+      "rationale": "Declares the time unit used by the nonlinear degradation clock."
+    },
+    "wiener.max_iterations": {
+      "type": "int",
+      "value": 500,
+      "range": [10, 100000],
+      "unit": "optimizer iteration",
+      "scope": "E3",
+      "classification": "operational",
+      "rationale": "Bounded MLE compute budget."
+    },
+    "real.milling_threshold_mm": {
+      "type": "float",
+      "value": 0.45,
+      "range": [0.05, 2.0],
+      "unit": "mm flank wear",
+      "scope": "E2,E3",
+      "classification": "scientific",
+      "rationale": "Previously used exploratory engineering threshold; official status unresolved."
+    }
+  }
+}

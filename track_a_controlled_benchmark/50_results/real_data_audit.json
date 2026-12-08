@@ -1,0 +1,59 @@
+{
+  "paderborn": {
+    "source": "Paderborn audited reuse package",
+    "physical_bearings": 32,
+    "recordings": 2559,
+    "recordings_with_unknown_bearing": 0,
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "independent_unit": "bearing_id",
+    "qualification": "diagnostic condition monitoring; no run-to-failure trajectory"
+  },
+  "batch": {
+    "source": "batchdata_updated_struct_errorcorrect",
+    "files": [
+      {
+        "file": "2017-05-12_batchdata_updated_struct_errorcorrect.mat",
+        "units": 46,
+        "required_groups": [
+          "Vdlin",
+          "barcode",
+          "channel_id",
+          "cycle_life",
+          "cycles",
+          "policy"
+        ]
+      },
+      {
+        "file": "2017-06-30_batchdata_updated_struct_errorcorrect.mat",
+        "units": 48,
+        "required_groups": [
+          "Vdlin",
+          "barcode",
+          "channel_id",
+          "cycle_life",
+          "cycles",
+          "policy"
+        ]
+      },
+      {
+        "file": "2018-04-12_batchdata_updated_struct_errorcorrect.mat",
+        "units": 46,
+        "required_groups": [
+          "Vdlin",
+          "barcode",
+          "channel_id",
+          "cycle_life",
+          "cycles",
+          "policy"
+        ]
+      }
+    ],
+    "independent_unit": "cell/channel_id",
+    "qualification": "cycle-life reliability candidate; role freeze and censoring audit required"
+  }
+}

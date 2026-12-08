@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "inputs": {
+    "SNL_NMC": {
+      "path": "../external_data/SNL NMC.zip",
+      "sha256": "d84fd3940eb802a19ae2c28902263e8dc5d4d320b034d1406206e8ba56664137"
+    },
+    "SNL_NCA": {
+      "path": "../external_data/SNL NCA.zip",
+      "sha256": "39a4cad9b283e94a1b50283f01364ee168b38e1108c72b75b3ca209697890cee"
+    },
+    "SNL_LFP": {
+      "path": "../external_data/SNL LFP.zip",
+      "sha256": "006a335cbcdabc858a85ab0cdbc59a7001150751cf22abe8a7132c85ef63223d"
+    }
+  }
+}

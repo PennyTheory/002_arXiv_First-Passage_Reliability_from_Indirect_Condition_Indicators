@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.runtime/
+# Raw third-party data are never committed.
+**/external_data/*
+!**/external_data/README.md
+# Regenerated outputs
+track_b_threshold_coordinate/06_results/raw_rows.jsonl
+track_b_threshold_coordinate/06_results/.*.partial
+track_c_retained_core/results/cache/
+runs/

@@ -1,0 +1,103 @@
+{
+  "authorization": "EXPLORATORY_SYNTHETIC_AND_REAL_OBSERVED_EVENT_ONLY",
+  "cuda_available": true,
+  "cuda_device": "NVIDIA GeForce RTX 4090",
+  "input_hashes": {
+    "SNL_LFP": {
+      "path": "../external_data/SNL LFP.zip",
+      "sha256": "006a335cbcdabc858a85ab0cdbc59a7001150751cf22abe8a7132c85ef63223d"
+    },
+    "SNL_NCA": {
+      "path": "../external_data/SNL NCA.zip",
+      "sha256": "39a4cad9b283e94a1b50283f01364ee168b38e1108c72b75b3ca209697890cee"
+    },
+    "SNL_NMC": {
+      "path": "../external_data/SNL NMC.zip",
+      "sha256": "d84fd3940eb802a19ae2c28902263e8dc5d4d320b034d1406206e8ba56664137"
+    }
+  },
+  "note": "raw_rows.jsonl (1,440,351 rows, 1.1 GB) is not shipped; regenerate it with run_project.py. Paths were made repo-relative for publication.",
+  "python": "3.13.13",
+  "raw_row_count": 1440351,
+  "registry_hash": "3f5af805cc1a0d7961b891330e008bb0e9aa132744c33775f931d41c9f2a8024",
+  "registry_path": "01_parameter_registry/PARAMETERS.json",
+  "resolved_parameters": {
+    "competing.hard_survival": 0.91,
+    "competing.margin_half_width": 0.02,
+    "competing.soft_survival": 0.86,
+    "compute.device": "cuda",
+    "compute.dtype": "float64",
+    "decision.alpha": 0.1,
+    "decision.cost_continue": 0.0,
+    "decision.cost_derate": 1.0,
+    "decision.cost_refuse": 4.0,
+    "decision.cost_stop": 3.0,
+    "decision.delta": 0.05,
+    "decision.failure_cost": 20.0,
+    "numerics.recompute_tolerance": 1e-10,
+    "project.seed": 20260807,
+    "project.track": "EXPLORATORY",
+    "real.capacity_baseline_records": 10,
+    "real.capacity_relative_max": 1.35,
+    "real.capacity_relative_min": 0.2,
+    "real.capacity_threshold_ratio": 0.8,
+    "real.km_confidence": 0.95,
+    "real.milling_threshold_mm": 0.45,
+    "real.min_evaluation_units_per_condition": 2,
+    "real.min_fit_units_per_condition": 2,
+    "real.snl_role_rule": "AB_FIT_CD_EVALUATION",
+    "real.threshold_persistence": 3,
+    "real.threshold_rolling_window": 5,
+    "simulation.anchor_allowed_counts": [
+      0,
+      1,
+      2
+    ],
+    "simulation.asset_counts": [
+      20,
+      40,
+      80,
+      120,
+      200,
+      400,
+      800,
+      1200
+    ],
+    "simulation.bridge_curvatures": [
+      0.0,
+      0.25,
+      0.75
+    ],
+    "simulation.calibration_fraction": 0.5,
+    "simulation.derate_multiplier": 0.55,
+    "simulation.extreme_drift": 0.06,
+    "simulation.fast_drift": 0.035,
+    "simulation.horizon": 20,
+    "simulation.initial_state": 0.38,
+    "simulation.n_units": 20000,
+    "simulation.prefix_length": 20,
+    "simulation.protocol_edge_counts": [
+      0,
+      1
+    ],
+    "simulation.replicates": 12,
+    "simulation.shock_probability": 0.01,
+    "simulation.shock_size": 0.2,
+    "simulation.slow_drift": 0.02,
+    "simulation.threshold": 1.0,
+    "wiener.clock_exponent_bounds": [
+      0.25,
+      3.0
+    ],
+    "wiener.max_iterations": 500,
+    "wiener.max_points_per_unit": 80,
+    "wiener.positive_parameter_ceiling": 10.0,
+    "wiener.positive_parameter_floor": 1e-06,
+    "wiener.time_scale_cycles": 1000.0
+  },
+  "role_trace_count": 52,
+  "run_id": "tcr-3f5af805cc1a",
+  "summary_row_count": 199,
+  "torch": "2.13.0+cu130",
+  "track": "EXPLORATORY"
+}

@@ -1,0 +1,5 @@
+from threshold_reliability.run import main
+
+
+if __name__ == "__main__":
+    main()

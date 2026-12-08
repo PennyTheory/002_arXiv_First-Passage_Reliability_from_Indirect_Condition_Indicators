@@ -1,0 +1,10 @@
+{
+  "seed": 20260730,
+  "alpha": 0.1,
+  "threshold": 1.0,
+  "shock_probability": 0.01,
+  "shock_size": 0.3,
+  "mission": 20,
+  "n_units": 240,
+  "roles": "first 120 calibration, last 120 evaluation"
+}
